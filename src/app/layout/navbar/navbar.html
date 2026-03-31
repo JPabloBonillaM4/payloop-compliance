@@ -1,0 +1,38 @@
+<header class="navbar">
+    <div class="navbar__start">
+        <!-- Hamburger — visible on all sizes -->
+        <button class="navbar__icon-btn" (click)="toggleSidebar()" aria-label="Abrir menú">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+
+        <!-- Brand -->
+        <a class="navbar__brand" routerLink="/">
+            <span class="material-symbols-outlined navbar__brand-icon" aria-hidden="true"
+                    style="font-variation-settings:'FILL' 1">gavel</span>
+            <span class="navbar__brand-name">Digital Jurist</span>
+        </a>
+    </div>
+
+    <div class="navbar__end">
+        <!-- Language toggle -->
+        <button class="navbar__icon-btn" aria-label="Idioma">
+            <span class="material-symbols-outlined">language</span>
+        </button>
+
+        <!-- Notifications -->
+        <div class="navbar__notification">
+            <button class="navbar__icon-btn" aria-label="Notificaciones">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <span class="navbar__notification-dot" aria-hidden="true"></span>
+        </div>
+
+        <!-- Avatar -->
+        <button class="navbar__avatar" aria-label="Perfil de usuario">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings:'FILL' 1; font-size:1.25rem">account_circle</span>
+        </button>
+    </div>
+</header>
+
+<!-- Divider line below header using tonal shift -->
+<div class="navbar__divider" aria-hidden="true"></div>

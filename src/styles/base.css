@@ -1,0 +1,254 @@
+/**
+ * Base Styles — Global HTML element defaults
+ *
+ * Applies the "Digital Jurist" design language directly to native HTML
+ * elements so every component inherits the right look out of the box.
+ *
+ * Rules observed:
+ *  - No 1px solid borders for sectioning (use background shifts instead)
+ *  - No pure black shadows (always tinted with navy)
+ *  - Font-smoothing for premium feel
+ */
+
+@layer base {
+    /* ─────────────────────────────────────────────
+    * BOX MODEL RESET
+    * ───────────────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* ─────────────────────────────────────────────
+    * ROOT
+    * ───────────────────────────────────────────── */
+    html {
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        scroll-behavior: smooth;
+    }
+
+    /* ─────────────────────────────────────────────
+    * BODY
+    * ───────────────────────────────────────────── */
+    body {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.875rem; /* body-md: workhorse for compliance data */
+        line-height: 1.6;
+        color: var(--clr-on-surface);
+        background-color: var(--clr-surface);
+    }
+
+    /* ─────────────────────────────────────────────
+    * HEADINGS — Manrope (editorial voice)
+    * ───────────────────────────────────────────── */
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Manrope', sans-serif;
+        font-weight: 700;
+        color: var(--clr-on-surface);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+    }
+
+    h1 { font-size: 3.5rem;  } /* display-lg */
+    h2 { font-size: 1.75rem; } /* headline-md */
+    h3 { font-size: 1.25rem; } /* title-lg */
+    h4 { font-size: 1rem;    } /* title-md */
+    h5 { font-size: 0.875rem; font-weight: 600; letter-spacing: 0; }
+    h6 { font-size: 0.75rem;  font-weight: 600; letter-spacing: 0; }
+
+    /* ─────────────────────────────────────────────
+    * LINKS
+    * ───────────────────────────────────────────── */
+    a {
+        color: var(--clr-primary);
+        text-decoration: none;
+        transition: opacity var(--transition-fast);
+    }
+
+    a:hover {
+        opacity: 0.8;
+        text-decoration: underline;
+    }
+
+    /* ─────────────────────────────────────────────
+    * PARAGRAPHS & TEXT
+    * ───────────────────────────────────────────── */
+    p {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: var(--clr-on-surface);
+    }
+
+    small {
+        font-size: 0.75rem;
+        color: var(--clr-on-surface-variant);
+    }
+
+    strong, b {
+        font-weight: 600;
+    }
+
+    /* ─────────────────────────────────────────────
+    * INPUTS, TEXTAREAS, SELECTS — "Compliance Select"
+    *
+    * Default: surface-container-low background, no border box
+    * Focus:   surface-container-lowest + 2px primary bottom-border
+    * ───────────────────────────────────────────── */
+    input,
+    textarea,
+    select {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: var(--clr-on-surface);
+        background-color: var(--clr-surface-container-low);
+        border: none;
+        border-bottom: 2px solid transparent;
+        border-radius: var(--radius-lg);
+        padding: 0.625rem 1rem;
+        width: 100%;
+        outline: none;
+        transition:
+        background-color var(--transition-base),
+        border-color     var(--transition-base);
+        appearance: none;
+        -webkit-appearance: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--clr-on-surface-variant);
+        opacity: 0.7;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        background-color: var(--clr-surface-container-lowest);
+        border-bottom-color: var(--clr-primary);
+    }
+
+    input:disabled,
+    textarea:disabled,
+    select:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    /* Textarea */
+    textarea {
+        resize: vertical;
+        min-height: 6rem;
+    }
+
+    /* ─────────────────────────────────────────────
+    * BUTTONS — reset; visual styles live in components.css
+    * ───────────────────────────────────────────── */
+    button {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        outline: none;
+        background: none;
+        line-height: 1;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    /* ─────────────────────────────────────────────
+    * LISTS
+    * ───────────────────────────────────────────── */
+    ul, ol {
+        list-style: none;
+    }
+
+    /* ─────────────────────────────────────────────
+    * IMAGES & MEDIA
+    * ───────────────────────────────────────────── */
+    img, video, svg {
+        display: block;
+        max-width: 100%;
+    }
+
+    /* ─────────────────────────────────────────────
+    * TABLES — "No-Divider" rule
+    * Rows separated by vertical white space, not dividers.
+    * ───────────────────────────────────────────── */
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 0.5rem; /* vertical spacing between rows */
+    }
+
+    th {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--clr-on-surface-variant);
+        text-align: left;
+        padding: 0.5rem 1rem;
+    }
+
+    td {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.875rem;
+        color: var(--clr-on-surface);
+        padding: 0.75rem 1rem;
+        vertical-align: middle;
+    }
+
+    tr {
+        border-radius: var(--radius-lg);
+        transition: background-color var(--transition-fast);
+    }
+
+    tbody tr:hover td {
+        background-color: var(--clr-surface-container-low);
+    }
+
+    /* Apply border-radius to first/last cells in each row */
+    tbody tr td:first-child { border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
+    tbody tr td:last-child  { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
+
+    /* ─────────────────────────────────────────────
+    * HR — uses tonal shift, not a line (ghost border rule)
+    * ───────────────────────────────────────────── */
+    hr {
+        border: none;
+        height: 1px;
+        background-color: var(--ghost-border);
+        margin: 1.5rem 0;
+    }
+
+    /* ─────────────────────────────────────────────
+    * SCROLLBAR — subtle, on-brand
+    * ───────────────────────────────────────────── */
+    ::-webkit-scrollbar        { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track  { background: var(--clr-surface-container); }
+    ::-webkit-scrollbar-thumb  { background: var(--clr-outline-variant); border-radius: var(--radius-full); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--clr-on-surface-variant); }
+
+    /* ─────────────────────────────────────────────
+    * SELECTION
+    * ───────────────────────────────────────────── */
+    ::selection {
+        background-color: var(--clr-primary);
+        color: var(--clr-on-primary);
+    }
+}

@@ -1,0 +1,47 @@
+/* ─── Admin Layout Shell ─── */
+:host {
+    display: contents;
+}
+
+/**
+ * The outer wrapper sits below the fixed navbar (4rem = 64px).
+ * On desktop (≥1024px) it reserves 17rem on the left for the sidebar.
+ * On mobile the sidebar slides in as an overlay so no reserved space needed.
+ */
+.admin-layout {
+    display: flex;
+    padding-top: 4rem; /* navbar height */
+    min-height: 100dvh;
+}
+
+/* ─── Main Content ─── */
+.admin-layout__main {
+    flex: 1;
+    min-width: 0;           /* prevent flex child overflow */
+    background-color: var(--clr-surface);
+
+    /* Desktop: push content right to clear sidebar */
+    margin-left: 17rem;
+
+    /* Comfortable content padding */
+    padding: 2rem;
+
+    /* Enough bottom space on mobile for the bottom nav */
+    padding-bottom: 6rem;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1023px) {
+    .admin-layout__main {
+        margin-left: 0;        /* sidebar overlays, no reserved space */
+        padding: 1.25rem;
+        padding-bottom: 6rem;  /* bottom nav height + breathing room */
+    }
+}
+
+@media (max-width: 640px) {
+    .admin-layout__main {
+        padding: 1rem;
+        padding-bottom: 6rem;
+    }
+}

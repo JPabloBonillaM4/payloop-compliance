@@ -1,0 +1,545 @@
+/**
+ * Component Utility Classes — "The Digital Jurist"
+ *
+ * Reusable class-based primitives that complement Tailwind utilities.
+ * These handle multi-property patterns too complex for single-utility classes.
+ *
+ * Organization:
+ *   1. Buttons
+ *   2. Form Fields
+ *   3. Cards
+ *   4. Typography Scale
+ *   5. Tables
+ *   6. Modals & Scrim
+ *   7. Notifications
+ *   8. Glassmorphism
+ *   9. Badges & Status
+ *  10. Layout Helpers
+ */
+
+/* ═══════════════════════════════════════════════
+ * 1. BUTTONS
+ *
+ * Base:    .btn
+ * Variants:.btn-primary | .btn-secondary | .btn-tertiary
+ * Sizes:   .btn-sm | .btn-lg (default is md)
+ * ═══════════════════════════════════════════════ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.5rem;
+    border-radius: var(--radius-lg);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    text-decoration: none;
+    transition:
+        opacity       var(--transition-base),
+        transform     var(--transition-fast),
+        box-shadow    var(--transition-base);
+    -webkit-font-smoothing: antialiased;
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Primary — gradient fill, main CTA */
+.btn-primary {
+    background: var(--gradient-primary);
+    color: var(--clr-on-primary);
+    box-shadow: var(--shadow-raised);
+}
+
+.btn-primary:hover:not(:disabled) {
+    opacity: 0.9;
+    box-shadow: var(--shadow-ambient);
+}
+
+/* Secondary — tonal, no border */
+.btn-secondary {
+    background-color: var(--clr-surface-container-highest);
+    color: var(--clr-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--clr-surface-container-high);
+}
+
+/* Tertiary — ghost, underline on hover */
+.btn-tertiary {
+    background: transparent;
+    color: var(--clr-primary);
+    padding-left: 0.375rem;
+    padding-right: 0.375rem;
+    position: relative;
+}
+
+.btn-tertiary::after {
+    content: '';
+    position: absolute;
+    bottom: 0.375rem;
+    left: 0.375rem;
+    right: 0.375rem;
+    height: 1px;
+    background-color: var(--clr-primary);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.btn-tertiary:hover:not(:disabled)::after {
+    opacity: 1;
+}
+
+/* Sizes */
+.btn-sm {
+    padding: 0.375rem 1rem;
+    font-size: 0.75rem;
+    border-radius: var(--radius-md);
+}
+
+.btn-lg {
+    padding: 0.875rem 2rem;
+    font-size: 1rem;
+    border-radius: var(--radius-xl);
+}
+
+/* Icon-only button */
+.btn-icon {
+    padding: 0.5rem;
+    border-radius: var(--radius-lg);
+    aspect-ratio: 1;
+}
+
+
+/* ═══════════════════════════════════════════════
+ * 2. FORM FIELDS
+ *
+ * Wraps label + input/select/textarea together.
+ * ═══════════════════════════════════════════════ */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    width: 100%;
+}
+
+.field-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--clr-on-surface-variant);
+}
+
+.field-hint {
+    font-size: 0.75rem;
+    color: var(--clr-on-surface-variant);
+    margin-top: 0.25rem;
+}
+
+.field-error {
+    font-size: 0.75rem;
+    color: var(--clr-error);
+    margin-top: 0.25rem;
+}
+
+/* Input with search icon slot */
+.field-search {
+    position: relative;
+}
+
+.field-search input {
+    padding-left: 2.5rem;
+}
+
+.field-search .field-search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--clr-on-surface-variant);
+    pointer-events: none;
+}
+
+/* Select dropdown override — Glassmorphism for dropdown panel
+   (applied to the custom dropdown overlay, not native select) */
+.select-dropdown {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-modal);
+    overflow: hidden;
+}
+
+.select-option {
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    color: var(--clr-on-surface);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.select-option:hover,
+.select-option[aria-selected="true"] {
+    background-color: var(--clr-surface-container-low);
+}
+
+
+/* ═══════════════════════════════════════════════
+ * 3. CARDS
+ *
+ * surface-container-lowest on surface background
+ * creates a "pop" without borders.
+ * ═══════════════════════════════════════════════ */
+
+.card {
+    background-color: var(--clr-surface-container-lowest);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-ambient);
+    /* Asymmetrical padding: editorial flow */
+    padding: 1.5rem 1.5rem 1.5rem 2rem;
+}
+
+.card-header {
+    margin-bottom: 1.25rem;
+}
+
+.card-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--clr-on-surface);
+    letter-spacing: -0.01em;
+}
+
+.card-subtitle {
+    font-size: 0.75rem;
+    color: var(--clr-on-surface-variant);
+    margin-top: 0.25rem;
+}
+
+/* Embedded module inside a card (e.g., search bar zone) */
+.card-module {
+    background-color: var(--clr-surface-container-high);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+}
+
+
+/* ═══════════════════════════════════════════════
+ * 4. TYPOGRAPHY SCALE
+ *
+ * Named after the design spec roles.
+ * Use these classes for explicit typographic intent.
+ * ═══════════════════════════════════════════════ */
+
+.text-display-lg {
+    font-family: 'Manrope', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.text-headline-md {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+.text-title-lg {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+}
+
+.text-title-md {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.text-body-md {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.text-label-md {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.text-label-sm {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+}
+
+/* Table header label */
+.text-table-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--clr-on-surface-variant);
+}
+
+
+/* ═══════════════════════════════════════════════
+ * 5. TABLES — "No-Divider" Rule
+ *
+ * Rows are separated by 0.5rem vertical white space.
+ * No horizontal lines between rows.
+ * ═══════════════════════════════════════════════ */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* For custom (non-native) table layouts using divs */
+.list-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--clr-surface-container-lowest);
+    border-radius: var(--radius-lg);
+    margin-bottom: 0.5rem; /* spacing-2.5: the "no-divider" gap */
+    transition: background-color var(--transition-fast);
+}
+
+.list-row:hover {
+    background-color: var(--clr-surface-container-low);
+}
+
+.list-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+}
+
+
+/* ═══════════════════════════════════════════════
+ * 6. MODALS & SCRIM
+ * ═══════════════════════════════════════════════ */
+
+.scrim {
+    position: fixed;
+    inset: 0;
+    background-color: var(--scrim-bg);
+    backdrop-filter: var(--scrim-blur);
+    -webkit-backdrop-filter: var(--scrim-blur);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+
+.modal {
+    background-color: var(--clr-surface-container-lowest);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-modal);
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2rem;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.modal-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--clr-on-surface);
+    letter-spacing: -0.01em;
+}
+
+.modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--ghost-border);
+}
+
+
+/* ═══════════════════════════════════════════════
+ * 7. NOTIFICATIONS / TOASTS
+ *
+ * Position: top-right, floating.
+ * Left accent bar using state color.
+ * ═══════════════════════════════════════════════ */
+
+.notification-container {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-end;
+}
+
+.notification {
+    background-color: var(--clr-surface-container-lowest);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-modal);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-width: 280px;
+    max-width: 400px;
+    border-left: 4px solid transparent;
+}
+
+.notification-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--clr-on-surface);
+}
+
+.notification-body {
+    font-size: 0.75rem;
+    color: var(--clr-on-surface-variant);
+    margin-top: 0.25rem;
+    line-height: 1.5;
+}
+
+/* Variants */
+.notification-error   { border-left-color: var(--clr-error); }
+.notification-success { border-left-color: var(--clr-secondary); }
+.notification-warning { border-left-color: var(--clr-tertiary-fixed); }
+.notification-info    { border-left-color: var(--clr-primary); }
+
+
+/* ═══════════════════════════════════════════════
+ * 8. GLASSMORPHISM
+ *
+ * For floating elements: dropdowns, popovers, tooltips.
+ * ═══════════════════════════════════════════════ */
+
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-modal);
+}
+
+
+/* ═══════════════════════════════════════════════
+ * 9. BADGES & STATUS CHIPS
+ * ═══════════════════════════════════════════════ */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.625rem;
+    border-radius: var(--radius-full);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+}
+
+.badge-primary   { background-color: var(--clr-primary);           color: var(--clr-on-primary); }
+.badge-secondary { background-color: var(--clr-secondary-container);color: var(--clr-on-secondary-container); }
+.badge-error     { background-color: var(--clr-error-container);   color: var(--clr-error); }
+.badge-warning   { background-color: var(--clr-tertiary-fixed);    color: var(--clr-on-tertiary-fixed); }
+.badge-neutral   { background-color: var(--clr-surface-container-high); color: var(--clr-on-surface-variant); }
+
+
+/* ═══════════════════════════════════════════════
+ * 10. LAYOUT HELPERS
+ * ═══════════════════════════════════════════════ */
+
+/* Page shell */
+.page {
+    min-height: 100vh;
+    background-color: var(--clr-surface);
+}
+
+/* Content max-width container */
+.container-content {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 2rem;
+}
+
+/* Section with tonal separation (surface → surface-container-low) */
+.section-raised {
+    background-color: var(--clr-surface-container-lowest);
+    border-radius: var(--radius-2xl);
+    padding: 2rem;
+    box-shadow: var(--shadow-ambient);
+}
+
+.section-sunken {
+    background-color: var(--clr-surface-container);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+}
+
+/* Divider using tonal shift instead of a line */
+.tonal-divider {
+    height: 0.5rem;
+    background-color: var(--clr-surface-container);
+    margin-inline: -2rem;
+}
+
+/* Inline ghost border (accessibility only) */
+.ghost-border {
+    outline: 1px solid var(--ghost-border);
+    outline-offset: -1px;
+}

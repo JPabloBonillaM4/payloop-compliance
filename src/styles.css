@@ -1,3 +1,24 @@
-/* You can add global styles to this file, and also import other style files */
+/**
+ * styles.css — Global Entry Point
+ *
+ * Load order is intentional:
+ *   1. tokens.css   → @theme + :root vars (must precede Tailwind so tokens
+ *                     are available as Tailwind utilities).
+ *   2. tailwindcss  → Tailwind's base reset, components & utilities layers.
+ *   3. base.css     → @layer base overrides for HTML elements.
+ *   4. components.css → Reusable class-based component primitives.
+ *
+ * To add a new global style file, import it below components.css.
+ */
 
+/* 1. Design Tokens */
+@import './styles/tokens.css';
+
+/* 2. Tailwind CSS v4 */
 @import 'tailwindcss';
+
+/* 3. Base HTML Element Defaults */
+@import './styles/base.css';
+
+/* 4. Component Utility Classes */
+@import './styles/components.css';

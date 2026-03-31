@@ -1,0 +1,14 @@
+<!-- Visible only on mobile (hidden on lg+ via CSS) -->
+<nav class="bottom-nav" aria-label="Navegación móvil">
+    @for (item of items; track item.route) {
+        <a
+            class="bottom-nav__item"
+            [routerLink]="item.route"
+            routerLinkActive="bottom-nav__item--active"
+            [ariaLabel]="item.label"
+        >
+            <span class="material-symbols-outlined bottom-nav__icon" aria-hidden="true">{{ item.icon }}</span>
+            <span class="bottom-nav__label">{{ item.label }}</span>
+        </a>
+    }
+</nav>

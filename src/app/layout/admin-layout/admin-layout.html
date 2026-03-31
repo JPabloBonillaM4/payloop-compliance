@@ -1,0 +1,20 @@
+<!-- Global Navbar (fixed top) -->
+<app-navbar></app-navbar>
+
+<!-- Sidebar + Main Content wrapper -->
+<div class="admin-layout">
+    <!-- Sidebar (fixed left) -->
+    <app-sidebar></app-sidebar>
+
+    <!-- Main content area — shifts right on desktop to account for sidebar -->
+    <main class="admin-layout__main" id="main-content">
+        <!-- Page content injected by router -->
+        <router-outlet></router-outlet>
+    </main>
+</div>
+
+<!-- Bottom Navigation (mobile only) -->
+<app-bottom-nav></app-bottom-nav>
+
+<!-- Global Toast Notifications -->
+<app-toast></app-toast>

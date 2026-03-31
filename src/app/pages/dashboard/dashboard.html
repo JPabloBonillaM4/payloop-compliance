@@ -1,0 +1,166 @@
+<div class="dashboard">
+    <!-- Page Header -->
+    <header class="dashboard__header">
+        <div>
+            <h1 class="text-headline-md">Dashboard</h1>
+            <p class="text-body-md" style="color: var(--clr-on-surface-variant); margin-top: 0.25rem;">
+                Bienvenido, Lead Auditor — Panel de control de cumplimiento
+            </p>
+        </div>
+        <button class="btn btn-primary" (click)="toast.error('Alerta de prioridad', 'Nueva entrada de alto riesgo en el registro requiere revisión inmediata.')">
+            <span class="material-symbols-outlined" aria-hidden="true">add</span>
+            Nueva Tarea
+        </button>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="dashboard__grid" aria-label="Indicadores clave">
+        <!-- Audit Progress -->
+        <div class="card dashboard__kpi-card" style="border-left: 4px solid var(--clr-primary)">
+            <div class="dashboard__kpi-top">
+                <div>
+                    <p class="text-table-header">Progreso de Auditoría</p>
+                    <h2 class="dashboard__kpi-value">84%</h2>
+                </div>
+                <span class="dashboard__kpi-icon" style="color: var(--clr-primary); background: var(--clr-surface-container-high)">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">fact_check</span>
+                </span>
+            </div>
+            <div class="dashboard__progress-bar">
+                <div class="dashboard__progress-fill" style="width: 84%; background: var(--gradient-primary)"></div>
+            </div>
+            <p class="text-label-sm" style="color: var(--clr-on-surface-variant); margin-top: 0.75rem;">
+                12 auditorías pendientes de completar este trimestre.
+            </p>
+        </div>
+
+        <!-- Risk Registry -->
+        <div class="card dashboard__kpi-card" style="border-left: 4px solid var(--clr-tertiary-fixed)">
+            <div class="dashboard__kpi-top">
+                <div>
+                    <p class="text-table-header">Registro de Riesgos</p>
+                    <h2 class="dashboard__kpi-value">Crítico</h2>
+                </div>
+                <span class="dashboard__kpi-icon" style="color: var(--clr-tertiary-fixed); background: var(--clr-surface-container-high)">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">security</span>
+                </span>
+            </div>
+            <div class="dashboard__badges">
+                <span class="badge badge-error">3 Alta Prioridad</span>
+                <span class="badge badge-neutral">14 Total</span>
+            </div>
+            <p class="text-label-sm" style="color: var(--clr-on-surface-variant); margin-top: 0.75rem;">
+                Revisión requerida para la auditoría de privacidad de datos Q4.
+            </p>
+        </div>
+
+        <!-- Compliance Rate -->
+        <div class="card dashboard__kpi-card" style="border-left: 4px solid var(--clr-secondary)">
+            <div class="dashboard__kpi-top">
+                <div>
+                    <p class="text-table-header">Tasa de Cumplimiento</p>
+                    <h2 class="dashboard__kpi-value">92%</h2>
+                </div>
+                <span class="dashboard__kpi-icon" style="color: var(--clr-secondary); background: var(--clr-surface-container-high)">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">verified</span>
+                </span>
+            </div>
+            <div class="dashboard__progress-bar">
+                <div class="dashboard__progress-fill" style="width: 92%; background-color: var(--clr-secondary)"></div>
+            </div>
+            <p class="text-label-sm" style="color: var(--clr-on-surface-variant); margin-top: 0.75rem;">
+                Superando el objetivo mensual del 90%.
+            </p>
+        </div>
+    </section>
+
+    <!-- Pending Tasks -->
+    <section class="card" style="margin-top: 1.5rem;">
+        <div class="card-header" style="display: flex; align-items: center; justify-content: space-between;">
+            <div>
+                <h3 class="card-title">Tareas Pendientes</h3>
+                <p class="card-subtitle">Tareas activas del período actual</p>
+            </div>
+            <button class="btn btn-secondary btn-sm">Ver todas</button>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="card-module" style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;">
+            <div class="field field-search" style="flex: 1; min-width: 200px;">
+                <span class="material-symbols-outlined field-search-icon">search</span>
+                <input type="text" placeholder="Buscar tareas...">
+            </div>
+            <div class="field" style="width: 180px; min-width: 160px;">
+                <select aria-label="Filtrar por dominio">
+                <option>Todos los dominios</option>
+                <option>Seguridad</option>
+                <option>Legal</option>
+                <option>Finanzas</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Task rows -->
+        <div class="list-row">
+            <div style="flex: 1; min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                    <span class="text-label-sm" style="color: var(--clr-on-surface-variant)">SEC-2024-001</span>
+                    <span class="badge badge-secondary">En progreso</span>
+                </div>
+                <p class="text-label-md" style="color: var(--clr-primary); font-weight: 700; margin-bottom: 0.2rem;">
+                    Escaneo de Vulnerabilidades de Infraestructura
+                </p>
+                <p class="text-label-sm" style="color: var(--clr-on-surface-variant);">
+                    Escaneo mensual de todas las instancias cloud y remediación de hallazgos críticos en 48h.
+                </p>
+            </div>
+            <button class="btn btn-tertiary btn-sm" style="flex-shrink: 0;">Ver detalle</button>
+        </div>
+
+        <div class="list-row">
+            <div style="flex: 1; min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                    <span class="text-label-sm" style="color: var(--clr-on-surface-variant)">LG-882-AUD</span>
+                    <span class="badge badge-error">Vencida</span>
+                </div>
+                <p class="text-label-md" style="color: var(--clr-primary); font-weight: 700; margin-bottom: 0.2rem;">
+                    Confirmación de Políticas de Empleados
+                </p>
+                <p class="text-label-sm" style="color: var(--clr-on-surface-variant);">
+                    Verificar que el 100% del dpto. de ingeniería haya firmado la política de seguridad remota.
+                </p>
+            </div>
+            <button class="btn btn-tertiary btn-sm" style="flex-shrink: 0;">Ver detalle</button>
+        </div>
+
+        <div class="list-row">
+            <div style="flex: 1; min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                    <span class="text-label-sm" style="color: var(--clr-on-surface-variant)">FIN-2024-047</span>
+                    <span class="badge badge-warning">Pendiente</span>
+                </div>
+                <p class="text-label-md" style="color: var(--clr-primary); font-weight: 700; margin-bottom: 0.2rem;">
+                    Revisión de Controles Financieros Q4
+                </p>
+                <p class="text-label-sm" style="color: var(--clr-on-surface-variant);">
+                    Validar controles de acceso a sistemas contables y auditar registros de transacciones.
+                </p>
+            </div>
+            <button class="btn btn-tertiary btn-sm" style="flex-shrink: 0;">Ver detalle</button>
+        </div>
+
+        <button class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem; justify-content: center;">
+            <span class="material-symbols-outlined">expand_more</span>
+            Cargar más tareas
+        </button>
+
+        <!-- Toast demo strip -->
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--ghost-border);">
+            <span class="text-label-sm" style="color: var(--clr-on-surface-variant); align-self: center; margin-right: 0.25rem;">Demo toasts:</span>
+            <button class="btn btn-sm" style="background-color: var(--clr-secondary-container); color: var(--clr-on-secondary-container);" (click)="toast.success('Tarea completada', 'La auditoría SEC-2024-001 fue marcada como completada.')">Success</button>
+            <button class="btn btn-sm" style="background-color: var(--clr-error-container); color: var(--clr-error);" (click)="toast.error('Error al guardar', 'No se pudo guardar los cambios. Intente nuevamente.')">Error</button>
+            <button class="btn btn-sm" style="background-color: var(--clr-tertiary-fixed); color: var(--clr-on-tertiary-fixed);" (click)="toast.warning('Revisión pendiente', 'El plazo de la tarea FIN-2024-047 vence en 2 días.')">Warning</button>
+            <button class="btn btn-sm" style="background-color: var(--clr-surface-container-high); color: var(--clr-primary);" (click)="toast.info('Sincronización', 'Los datos fueron actualizados desde el servidor.')">Info</button>
+        </div>
+    </section>
+</div>

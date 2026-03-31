@@ -1,0 +1,135 @@
+/**
+ * Design Tokens — "The Digital Jurist"
+ *
+ * Single source of truth for all design decisions.
+ * Every value here is registered as a Tailwind v4 utility automatically.
+ *
+ * Usage examples:
+ *   bg-primary          → background: #002542
+ *   text-on-surface     → color: #171c22
+ *   font-display        → font-family: Manrope
+ *   rounded-xl          → border-radius: 0.75rem
+ *   shadow-ambient      → box-shadow: ...
+ */
+
+@theme {
+    /* ─────────────────────────────────────────────
+    * COLORS
+    * Based on a deep navy primary with tonal surfaces.
+    * No pure black — shadows are always tinted with navy.
+    * ───────────────────────────────────────────── */
+
+    /* Primary — Deep Authoritative Navy */
+    --color-primary:           #002542;
+    --color-primary-container: #1b3b5a;
+    --color-on-primary:        #ffffff;
+
+    /* Secondary — Clinical Trustworthy Teal */
+    --color-secondary:             #006b75;
+    --color-secondary-container:   #9ee8f0;
+    --color-on-secondary:          #ffffff;
+    --color-on-secondary-container:#001f23;
+
+    /* Tertiary Fixed — Gold (high-priority alerts only) */
+    --color-tertiary-fixed:    #ffdf97;
+    --color-on-tertiary-fixed: #251a00;
+
+    /* Error */
+    --color-error:           #ba1a1a;
+    --color-error-container: #ffdad6;
+    --color-on-error:        #ffffff;
+
+    /* Surface Hierarchy (light → dark = deepest layer)
+    * Rule: use background shifts instead of borders to separate sections */
+    --color-surface:                   #f8f9ff; /* app background */
+    --color-surface-dim:               #eff1f9; /* slightly dimmed areas */
+    --color-surface-container-lowest:  #ffffff; /* cards — "pop" effect */
+    --color-surface-container-low:     #f2f4fb; /* hover states, input focus */
+    --color-surface-container:         #eceef5; /* secondary backgrounds */
+    --color-surface-container-high:    #e4e8f1; /* embedded modules, search bars */
+    --color-surface-container-highest: #dde1ea; /* secondary button bg, chips */
+
+    /* On-Surface (text & icons placed on surfaces) */
+    --color-on-surface:         #171c22;
+    --color-on-surface-variant: #43474d;
+
+    /* Outline — for accessibility-only boundaries */
+    --color-outline-variant: #c3c6ce;
+
+    /* ─────────────────────────────────────────────
+    * TYPOGRAPHY
+    * Dual-type system: Manrope (editorial) + Inter (functional)
+    * ───────────────────────────────────────────── */
+
+    /* Tailwind font-family utilities: font-display, font-sans */
+    --font-display: 'Manrope', sans-serif;  /* headlines, titles */
+    --font-sans:    'Inter', sans-serif;    /* body, labels (Tailwind default) */
+
+    /* ─────────────────────────────────────────────
+    * BORDER RADIUS
+    * Rule: never use DEFAULT (0.25rem) for large containers.
+    * Use lg or xl for "soft-modern" professional feel.
+    * ───────────────────────────────────────────── */
+    --radius-sm:  0.25rem;  /* chips, tags */
+    --radius-md:  0.375rem; /* small elements */
+    --radius-lg:  0.5rem;   /* inputs, buttons */
+    --radius-xl:  0.75rem;  /* cards, modals, notifications */
+    --radius-2xl: 1rem;     /* large panels */
+    --radius-full: 9999px;  /* pills, avatars */
+
+    /* ─────────────────────────────────────────────
+    * SHADOWS — Ambient (tinted with navy, never pure black)
+    * ───────────────────────────────────────────── */
+    --shadow-ambient: 0px 4px 20px rgba(0, 37, 66, 0.06);
+    --shadow-modal:   0px 4px 20px rgba(0, 37, 66, 0.06),
+                        0px 1px 4px  rgba(0, 37, 66, 0.04);
+    --shadow-raised:  0px 2px 8px  rgba(0, 37, 66, 0.08);
+}
+
+/**
+ * Raw CSS custom properties for use in non-Tailwind contexts
+ * (e.g., inline styles, Angular component bindings, JS references).
+ * These mirror the @theme values exactly.
+ */
+:root {
+  /* Colors */
+    --clr-primary:                   #002542;
+    --clr-primary-container:         #1b3b5a;
+    --clr-on-primary:                #ffffff;
+    --clr-secondary:                 #006b75;
+    --clr-secondary-container:       #9ee8f0;
+    --clr-on-secondary:              #ffffff;
+    --clr-tertiary-fixed:            #ffdf97;
+    --clr-on-tertiary-fixed:         #251a00;
+    --clr-error:                     #ba1a1a;
+    --clr-error-container:           #ffdad6;
+    --clr-surface:                   #f8f9ff;
+    --clr-surface-dim:               #eff1f9;
+    --clr-surface-container-lowest:  #ffffff;
+    --clr-surface-container-low:     #f2f4fb;
+    --clr-surface-container:         #eceef5;
+    --clr-surface-container-high:    #e4e8f1;
+    --clr-surface-container-highest: #dde1ea;
+    --clr-on-surface:                #171c22;
+    --clr-on-surface-variant:        #43474d;
+    --clr-outline-variant:           #c3c6ce;
+
+    /* Glassmorphism */
+    --glass-bg:     rgba(248, 249, 255, 0.80);
+    --glass-blur:   blur(20px);
+
+    /* Scrim (modal overlay) */
+    --scrim-bg:     rgba(23, 28, 34, 0.40);
+    --scrim-blur:   blur(4px);
+
+    /* Ghost border (accessibility only, never full opacity) */
+    --ghost-border: rgba(195, 198, 206, 0.15);
+
+    /* Primary button gradient */
+    --gradient-primary: linear-gradient(135deg, #002542, #1b3b5a);
+
+    /* Transitions */
+    --transition-fast:   0.15s ease;
+    --transition-base:   0.20s ease;
+    --transition-slow:   0.35s ease;
+}

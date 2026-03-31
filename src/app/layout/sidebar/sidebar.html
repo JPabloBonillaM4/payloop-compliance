@@ -1,0 +1,51 @@
+<aside class="sidebar" [class.sidebar--open]="sidebar.isOpen()">
+    <!-- User Profile Header -->
+    <div class="sidebar__profile">
+        <div class="sidebar__avatar">
+            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1; font-size:1.5rem">account_circle</span>
+        </div>
+        <div class="sidebar__profile-info">
+            <span class="sidebar__profile-name">Lead Auditor</span>
+            <span class="sidebar__profile-role">Compliance Division</span>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="sidebar__nav" aria-label="Navegación principal">
+        @for (item of navItems; track item.route) {
+            <a
+                class="sidebar__nav-item"
+                [routerLink]="item.route"
+                routerLinkActive="sidebar__nav-item--active"
+                (click)="closeOnMobile()"
+                [ariaLabel]="item.label"
+            >
+                <span class="material-symbols-outlined sidebar__nav-icon"
+                    aria-hidden="true">{{ item.icon }}</span>
+                <span class="sidebar__nav-label">{{ item.label }}</span>
+            </a>
+        }
+    </nav>
+
+    <!-- Bottom Navigation Items -->
+    <div class="sidebar__bottom">
+        <div class="sidebar__divider" aria-hidden="true"></div>
+        @for (item of bottomItems; track item.route) {
+            <a
+                class="sidebar__nav-item"
+                [routerLink]="item.route"
+                routerLinkActive="sidebar__nav-item--active"
+                (click)="closeOnMobile()"
+            >
+                <span class="material-symbols-outlined sidebar__nav-icon"
+                    aria-hidden="true">{{ item.icon }}</span>
+                <span class="sidebar__nav-label">{{ item.label }}</span>
+            </a>
+        }
+    </div>
+</aside>
+
+<!-- Mobile Scrim — closes sidebar on tap outside -->
+@if (sidebar.isOpen()) {
+    <div class="sidebar__scrim" (click)="sidebar.close()" aria-hidden="true"></div>
+}
